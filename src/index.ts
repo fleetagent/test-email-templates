@@ -15,8 +15,9 @@ app.post("/render", async (c) => {
   try {
     const html = renderTemplate(templateId, variables);
     return c.json({ html });
-  } catch (err: any) {
-    return c.json({ error: err.message }, 400);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return c.json({ error: message }, 400);
   }
 });
 
